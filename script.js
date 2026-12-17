@@ -232,3 +232,75 @@ if (directionsLink) {
 
 const year = document.querySelector("#year");
 if (year) year.textContent = String(new Date().getFullYear());
+
+const KARAOKE_WORD_MS = 1700;
+const KARAOKE_PARAGRAPH_PAUSE_MS = 450;
+const KARAOKE_LOOP_PAUSE_MS = 2000;
+const karaokeWords = [];
+
+document.querySelectorAll("#about .about-lede, #about .about-detail").forEach((paragraph, paragraphIndex) => {
+  const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+
+  while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+  textNodes.forEach((node) => {
+    const fragment = document.createDocumentFragment();
+    (node.nodeValue.match(/\s+|[^\s]+/g) || []).forEach((part) => {
+      if (/^\s+$/.test(part)) {
+        fragment.append(document.createTextNode(part));
+      } else {
+        const word = document.createElement("span");
+        word.className = "karaoke-word";
+        word.textContent = part;
+        fragment.append(word);
+        karaokeWords.push({ element: word, paragraphIndex });
+      }
+    });
+    node.replaceWith(fragment);
+  });
+});
+
+if (karaokeWords.length) {
+  let index = 0;
+  let wordStartedAt = null;
+  let waitingUntil = 0;
+  let loopAt = 0;
+
+  function animateKaraoke(now) {
+    if (index >= karaokeWords.length) {
+      if (now >= loopAt) {
+        karaokeWords.forEach(({ element }) => element.style.setProperty("--karaoke-fill", "0%"));
+        index = 0;
+        wordStartedAt = now;
+      }
+    } else if (waitingUntil) {
+      if (now >= waitingUntil) {
+        waitingUntil = 0;
+        wordStartedAt = now;
+      }
+    } else {
+      if (wordStartedAt === null) wordStartedAt = now;
+
+      const current = karaokeWords[index];
+      const progress = Math.min((now - wordStartedAt) / KARAOKE_WORD_MS, 1);
+      current.element.style.setProperty("--karaoke-fill", `${progress * 100}%`);
+
+      if (progress === 1) {
+        current.element.style.setProperty("--karaoke-fill", "0%");
+        index++;
+        wordStartedAt = null;
+
+        if (index === karaokeWords.length) {
+          loopAt = now + KARAOKE_LOOP_PAUSE_MS;
+        } else if (karaokeWords[index].paragraphIndex !== current.paragraphIndex) {
+          waitingUntil = now + KARAOKE_PARAGRAPH_PAUSE_MS;
+        }
+      }
+    }
+
+    requestAnimationFrame(animateKaraoke);
+  }
+
+  requestAnimationFrame(animateKaraoke);
+}
