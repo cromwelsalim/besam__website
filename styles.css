@@ -69,10 +69,11 @@ img, video { display: block; max-width: 100%; }
 .trust-strip { min-height: 70px; padding: 14px var(--gutter); display: flex; justify-content: center; align-items: center; gap: clamp(20px, 6vw, 88px); border-bottom: 1px solid var(--line); background: white; color: #51454e; font-size: 10px; font-weight: 600; letter-spacing: .075em; }
 .trust-strip i { display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--magenta); }
 
-.services-section { padding-top: 118px; padding-bottom: 125px; }
+.services-section { padding-top: 118px; padding-bottom: 125px; background: var(--white); }
 .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
 .section-heading h1, .section-heading h2, .location-copy h2 { color: var(--plum-dark); font-size: clamp(38px, 4.5vw, 61px); line-height: 1.08; letter-spacing: -.055em; }
 .section-heading h1 em, .section-heading h2 em, .location-copy h2 em { color: var(--magenta); font-style: normal; }
+.services-section .section-heading h2 { color: var(--plum); }
 .section-intro { width: min(370px, 35%); margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.9; }
 .service-grid { margin-top: 58px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .service-card { position: relative; min-height: 265px; padding: 30px 26px 26px 0; border-right: 1px solid var(--line); }
@@ -135,8 +136,9 @@ img, video { display: block; max-width: 100%; }
 .video-caption strong { font-family: var(--font-display); font-size: 13px; font-weight: 600; }
 .video-caption span { color: rgba(255,255,255,.5); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
 
-.location-section { padding-top: 110px; padding-bottom: 110px; display: grid; grid-template-columns: 1fr 1.02fr; align-items: center; gap: clamp(50px, 9vw, 140px); }
+.location-section { padding-top: 110px; padding-bottom: 110px; display: grid; grid-template-columns: 1fr 1.02fr; align-items: center; gap: clamp(50px, 9vw, 140px); background: var(--white); }
 .location-copy { max-width: 440px; }
+.location-copy h2 { color: var(--plum); }
 .location-copy > p:not(.eyebrow) { max-width: 390px; margin: 22px 0 27px; color: var(--muted); font-size: 12px; line-height: 1.9; }
 .location-copy > .directions-help { margin: -12px 0 18px; font-size: 11px; }
 .directions-status { max-width: 390px; margin: 12px 0 0; color: var(--plum); font-size: 11px; line-height: 1.6; }
